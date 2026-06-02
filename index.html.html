@@ -1,0 +1,3114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toffee Beauty | المتجر الرسمي</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;500;700&display=swap" rel="stylesheet">
+
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
+
+    <style>
+:root   { --main-pink: #fce4ec;
+            --deep-pink: #f06292;
+            --dark-pink: #ad1457;
+            --toffee: #816157;
+            --white: #ffffff;
+            --bg-soft: #fffafb;
+        }
+* { box-sizing: border-box; transition: all 0.3s ease; }
+body {
+            font-family: 'Tajawal', sans-serif;
+            margin: 0;
+            background-color: var(--bg-soft);
+            color: var(--toffee);
+            scroll-behavior: smooth;
+        }
+header {
+            background-color: var(--white);
+            padding: 1rem 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky; top: 0; z-index: 1000;
+        }
+.logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--deep-pink);
+            text-decoration: none;
+        }
+
+nav ul {
+             list-style: none; display: flex; gap: 25px; margin: 0; padding: 0;
+         }
+nav ul li a {
+             text-decoration: none; color: var(--toffee); font-weight: 500; 
+            }
+nav ul li a:hover {
+             color: var(--deep-pink); 
+            }
+.hero {
+            height: 60vh;
+            background: linear-gradient(rgba(252, 228, 236, 0.6), rgba(252, 228, 236, 0.6)), 
+                        url('https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1000&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+        }
+.hero h1 {
+             font-size: clamp(2.5rem, 8vw, 4rem); color: var(--dark-pink); margin: 0; 
+            }
+.about-section {
+             padding: 60px 10%; background: var(--white); text-align: center;
+             }
+.products-section { 
+            padding: 60px 8%;
+         }
+.products-grid {
+             display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; 
+        }
+.product-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--main-pink);
+            text-align: center;
+        }
+
+.product-card:hover {
+             transform: translateY(-10px); box-shadow: 0 15px 30px rgba(213, 180, 192, 0.15);
+         }
+
+.img-container {
+             width: 100%; height: 300px; overflow: hidden; background: #eee; 
+            }
+.img-container img {
+             width: 100%; height: 100%; object-fit: cover; 
+            }
+
+.product-info {
+             padding: 20px;
+             }
+.product-info h3 { 
+            color: var(--dark-pink); margin: 10px 0; 
+        }
+.price { 
+            font-size: 1.2rem; font-weight: bold; color: var(--deep-pink);
+         }
+.btn {
+display: inline-block;
+background-color: var(--dark-pink);
+color: white;
+padding: 10px 30px;
+border-radius: 50px;
+text-decoration: none;
+margin-top: 15px;
+font-weight: bold;
+        }
+
+.title-container {
+    text-align: center;
+    margin-bottom: 30px;
+}
+.section-title {
+    font-size: 40px; 
+    font-weight: bold;  
+    color: #333333;
+    margin: 0; 
+}
+
+.contact-section {
+             padding: 60px 10%; background-color: var(--main-pink); 
+         }
+.contact-form {
+             max-width: 500px; margin: 0 auto; background: white; padding: 30px; border-radius: 20px; 
+         }
+.contact-form input, .contact-form textarea {
+             width: 100%; padding: 12px; margin-bottom: 10px; border: 1px solid #ddd; border-radius: 8px;
+         }
+footer { 
+            background-color: var(--toffee); color: var(--main-pink); text-align: center; padding: 30px; 
+        }
+.headline1 {
+    text-align: center;
+    font-size: 22px;
+    font-weight: bold;
+    color: #E5989B
+}
+.text1 {
+    font-size: 15px;
+    line-height: 1.9;
+    color: #ffffff;
+    text-align: center;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 24px;
+    color: #ebbdd9;
+    margin-top: 40px;
+    margin-bottom: 20px;
+    width: 100%;
+}
+.products-grid {
+    gap: 20px !important;
+    padding: 20px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    text-align: center;
+}
+.product-card {
+    background: var(--white);
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--main-pink);
+    text-align: center;
+    width: 100% !important; 
+}
+.features-section {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    background-color: #f9f9f9;
+    padding: 40px 20px;
+    text-align: center;
+    direction: rtl; 
+}
+.feature-card {
+    background: #ffffff;
+    padding: 20px;
+    margin: 10px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    flex: 1;
+    min-width: 250px;
+    max-width: 350px;
+}
+.feature-icon {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+.feature-card h3 {
+    color: #333;
+    margin-bottom: 10px;
+}
+.feature-card p {
+    color: #777;
+    font-size: 14px;
+}
+.testimonials-section {
+    padding: 60px 20px;
+    text-align: center;
+    background-color: #ffffff;
+    direction: rtl;
+}
+.section-title {
+    font-size: 28px;
+    color: #333;
+    margin-bottom: 40px;
+}
+.testimonials-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+.testimonial-card {
+    background: #fefefe;
+    border: 1px solid #eee;
+    padding: 30px;
+    border-radius: 12px;
+    max-width: 400px;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.03);
+    transition: transform 0.3s ease;
+}
+.testimonial-card:hover {
+    transform: translateY(-5px);
+}
+.stars {
+    margin-bottom: 15px;
+    font-size: 18px;
+}
+.review-text {
+    font-style: italic;
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+.client-name {
+    color: #222;
+    font-weight: bold;
+}
+.promo-banner {
+    background: linear-gradient(135deg, #b1758a 0%, #ec9bca 100%); 
+    color: white;
+    padding: 60px 20px;
+    text-align: center;
+    border-radius: 15px;
+    margin: 40px 20px;
+    direction: rtl;
+}
+.promo-badge {
+    background-color: rgba(255, 255, 255, 0.2);
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+}
+.promo-content h2 {
+    font-size: 32px;
+    margin: 20px 0 10px 0;
+}
+.promo-content p {
+    font-size: 16px;
+    opacity: 0.9;
+    margin-bottom: 20px;
+}
+.promo-code {
+    margin-bottom: 25px;
+    font-size: 18px;
+}
+.code-text {
+    background: #ffffff;
+    color: #2575fc;
+    padding: 5px 15px;
+    border-radius: 5px;
+    font-weight: bold;
+    border: 2px dashed #2B579A
+}
+.promo-btn {
+    display: inline-block;
+    background-color: #ffffff;
+    color: #2B579A;
+    padding: 12px 30px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+.promo-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+.main-footer {
+    background-color: #222;
+    color: #fff;
+    padding: 40px 20px 10px 20px;
+    margin-top: 60px;
+    direction: rtl;
+}
+.footer-container {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.footer-box {
+    flex: 1;
+    min-width: 200px;
+}
+.footer-box h3 {
+    color: #ffffff;
+    margin-bottom: 15px;
+    font-size: 18px;
+}
+.footer-box p {
+    font-size: 14px;
+    color: #e8acac;
+    line-height: 1.6;
+}
+.footer-box ul {
+    list-style: none;
+    padding: 0;
+}
+.footer-box ul li {
+    margin-bottom: 10px;
+}
+.footer-box ul li a {
+    color: #B5838D;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+.footer-box ul li a:hover {
+    color: #B5838D;
+    padding-right: 5px; 
+}
+.social-links a {
+    color: #ccc;
+    text-decoration: none;
+    margin: 0 5px;
+}
+.social-links a:hover {
+    color: #ffbad6;
+}
+.footer-bottom {
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #8b5959;
+    font-size: 12px;
+    color: #777;
+}
+.announcement-bar {
+    background-color: #ef96b4; 
+    color: white;
+    text-align: center;
+    padding: 10px 0;
+    font-size: 14px;
+    font-weight: bold;
+    direction: rtl;
+    letter-spacing: 0.5px;
+}
+
+.cart-icon-floating {
+    position: fixed !important;
+    bottom: 30px !important;
+    left: 30px !important; 
+    background-color: #689bf4 !important; 
+    color: white !important;
+    padding: 15px !important;
+    border-radius: 50% !important;
+    font-size: 24px !important;
+    cursor: pointer !important;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2) !important;
+    z-index: 99999 !important; 
+    pointer-events: auto !important; 
+}
+#cart-count {
+    position: absolute !important;
+    top: -5px !important;
+    right: -5px !important;
+    background-color: #a6272d !important; 
+    color: white !important;
+    font-size: 12px !important;
+    padding: 3px 7px !important;
+    border-radius: 50% !important;
+    z-index: 100000 !important;
+}
+section, footer {
+    display: block !important;
+    clear: both;
+    width: 100%;
+}
+
+.testimonials-container, .features-section, .footer-container {
+    display: flex !important;
+    flex-direction: row; 
+    justify-content: center;
+    flex-wrap: wrap; 
+}
+.cart-drawer.open {
+    right: 0; 
+}
+
+.cart-header {
+    padding: 20px;
+    background-color: #733737;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+}
+.cart-items {
+    padding: 20px;
+    flex-grow: 1;
+    overflow-y: auto;
+}
+.empty-message {
+    text-align: center;
+    color: #888;
+    margin-top: 50px;
+}
+.cart-footer {
+    padding: 20px;
+    border-top: 1px solid #a34747;
+}
+.checkout-btn {
+    width: 100%;
+    background-color: #2575fc;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+}
+.cart-drawer {
+    position: fixed;
+    top: 0;
+    right: -360px;
+    width: 340px;
+    height: 100%;
+    background-color: white;
+    box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+    transition: 0.3s ease-in-out;
+    z-index: 1001;
+    display: flex;
+    flex-direction: column;
+    direction: rtl;
+}
+.cart-drawer.open { right: 0; }
+
+.cart-item-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+}
+.item-info {
+    display: flex;
+    flex-direction: column;
+}
+.item-name {
+    font-weight: bold;
+    color: #333;
+    font-size: 14px;
+}
+.item-price {
+    color: #2575fc;
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+.delete-item-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    transition: transform 0.2s;
+}
+.delete-item-btn:hover {
+    transform: scale(1.2);
+}
+
+/* تصميم زر السلة الثابت في أعلى الشاشة */
+.cart-icon-btn {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background-color: #ad1457; /* الوردي الملكي حق Toffee */
+    color: #ffffff;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 999;
+    box-shadow: 0 4px 15px rgba(173, 20, 87, 0.3);
+    transition: 0.3s;
+}
+
+.cart-icon-btn:hover {
+    transform: scale(1.05);
+}
+
+/* الخلفية المظلمة عند فتح السلة */
+.cart-modal {
+    display: none; /* مخفية بالبداية */
+    position: fixed;
+    z-index: 1001;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    justify-content: center;
+    align-items: center;
+}
+
+/* صندوق السلة الأبيض في السنتر */
+.cart-modal-content {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 460px;
+    text-align: right;
+    position: relative;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    animation: popUp 0.3s ease-in-out;
+}
+
+/* زر إغلاق السلة X */
+.close-cart {
+    position: absolute;
+    top: 15px;
+    left: 20px;
+    font-size: 30px;
+    cursor: pointer;
+    color: #ad1457;
+}
+
+/* تنسيق المنتجات المضافة داخل السلة */
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid #fce4ec;
+}
+
+.cart-item-info h4 {
+    margin: 0 0 5px 0;
+    color: #816157; /* البني الدافئ */
+    font-size: 16px;
+}
+
+.cart-item-info small {
+    color: #f06292;
+    font-size: 14px;
+}
+
+.remove-item-btn {
+    background: none;
+    border: none;
+    color: #ff0629;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* منطقة حساب المجموع */
+.cart-total {
+    display: flex;
+    justify-content: space-between;
+    font-size: 18px;
+    font-weight: bold;
+    margin: 20px 0;
+    color: #816157;
+}
+
+/* زر الواتساب */
+.checkout-btn {
+    width: 100%;
+    background-color: #ad1457;
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.checkout-btn:hover {
+    background-color: #816157;
+}
+
+.empty-cart-msg {
+    text-align: center;
+    color: #816157;
+    padding: 20px 0;
+}
+
+/* تأثير ظهور النافذة */
+@keyframes popUp {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+.cart-icon {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: pink;
+  padding: 10px 15px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 20px;
+}
+
+.cart {
+  position: fixed;
+  top: 70px;
+  right: 20px;
+  width: 250px;
+  background: #fff;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px #ccc;
+  display: none;
+}
+
+.product {
+  margin: 20px 0;
+}
+
+button {
+  background: pink;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+
+.empty-message {
+    text-align: center;
+    color: #888;
+    margin-top: 50px;
+}
+
+.cart-footer {
+    padding: 20px;
+    border-top: 1px solid #ffd3d3;
+    background-color: #fafafa;
+}
+
+.total-price {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.checkout-btn {
+    width: 100%;
+    background-color: #2575fc;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+section, footer {
+    display: block;
+    clear: both ;
+    width: 100% 
+}
+.background {
+    border: none;
+    cursor: pointer;
+    color: #ccc;
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.wishlist-btn.active {
+    color: #59292d;
+    transform: scale(1.2);
+}
+
+.wishlist-container {
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    padding: 20px;
+    margin: 30px auto;
+    max-width: 1200px;
+    direction: rtl;
+    border: 1px solid #eee;
+}
+
+.wishlist-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 15px;
+}
+
+.wishlist-item {
+    background: white;
+    border: 1px solid #ddd;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    width: 200px;
+}
+
+.wishlist-icon-floating {
+    position: fixed !important;
+    bottom: 30px !important;
+    left: 100px !important; /* مسافة ليكون بجانب السلة */
+    background-color: #ff4757 !important;
+    color: white !important;
+    padding: 15px !important;
+    border-radius: 50% !important;
+    font-size: 24px !important;
+    cursor: pointer !important;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2) !important;
+    z-index: 99999 !important;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* التصميم الأساسي للقائمة الجانبية (مخفية افتراضياً خارج الشاشة) */
+.wishlist-drawer, .side-cart {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 350px;
+    height: 100%;
+    background-color: #fff;
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    transition: transform 0.3s ease-in-out; 
+    transform: translateX(100%); 
+}
+
+#wishlist-count {
+    position: absolute !important;
+    top: -5px !important;
+    right: -5px !important;
+    background-color: #333 !important;
+    color: white !important;
+    font-size: 12px !important;
+    padding: 3px 7px !important;
+    border-radius: 50% !important;
+}
+
+.wishlist-drawer.open, .side-cart.open {
+    transform: translateX(0);
+}
+.cart-header, .wishlist-header {
+    padding: 20px;
+    background-color: #f5f5f5;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.wishlist-header {
+    padding: 20px;
+    background-color: #fff1f2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ffe4e6;
+}
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+}
+.wishlist-items-container {
+    padding: 20px;
+    flex-grow: 1;
+    overflow-y: auto;
+}
+.empty-message {
+    text-align: center;
+    color: #888;
+    margin-top: 50px;
+}
+
+
+/* الهيدر العلوي */
+.quad-products-table th {
+    background-color: #fff1f2;
+    color: #333;
+    padding: 12px 10px;
+    font-weight: bold;
+    border-bottom: 2px solid #ffe4e6;
+    text-align: center;
+}
+
+/* الخانات */
+.quad-products-table td {
+    padding: 15px 10px;
+    border-bottom: 1px solid #f3f4f6;
+    color: #555;
+    text-align: center;
+}
+
+/* تلوين الصفوف بالتناوب */
+.quad-products-table tbody tr:nth-child(even) {
+    background-color: #f9fafb;
+}
+
+/* أسماء المنتجات والأسعار */
+.q-name {
+    font-weight: bold;
+    color: #333 !important;
+   text-align: center;
+    white-space: nowrap;
+}
+.q-price {
+    color: #ff4757;
+    font-weight: bold;
+    white-space: nowrap;
+}
+/* تصميم نافذة الدفع */
+.payment-modal {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(20, 19, 19, 0.5); 
+    justify-content: center;
+    align-items: center;
+    direction: rtl;
+}
+
+.payment-content {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+    position: relative;
+    text-align: right;
+}
+
+.close-payment {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    font-size: 24px;
+    cursor: pointer;
+    color: #aaa;
+}
+.close-payment:hover {
+     color: #000; 
+}
+
+.input-group {
+    margin-bottom: 15px;
+}
+.input-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #444;
+}
+.input-group input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 15px;
+}
+.input-row {
+    display: flex;
+    gap: 10px;
+}
+.input-row .input-group {
+ flex: 1; 
+ }
+
+.pay-now-btn {
+    width: 100%;
+    background-color: #2575fc;
+    color: white;
+    border: none;
+    padding: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 10px;
+}
+.pay-now-btn:hover { background-color: #1b5cc2; }
+
+/* تنسيق النافذة لتظهر فوق السلة تماماً في اليمين */
+.payment-modal {
+    display: none; /* مخفية في البداية */
+    position: fixed;
+    z-index: 9999; /* تطلع فوق كل شيء */
+    right: 0; /* ثبتناها في أقصى اليمين */
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.3); /* خلفية ضبابية خفيفة للموقع */
+    justify-content: flex-end; /* تدفع المحتوى لجهة اليمين */
+    align-items: stretch; /* تخلي النافذة ممتدة على كامل الطول مثل السلة */
+    direction: rtl;
+}
+
+.payment-content {
+    background-color: #fff;
+    padding: 30px 20px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: -5px 0 25px rgba(0,0,0,0.15);
+    position: relative;
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+/* خلفية النافذة الشفافة المعتمة */
+.modal {
+    position: fixed;
+    z-index: 9999; /* رقم عالي عشان تطلع فوق كل شيء في الصفحة */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6); /* خلفية سوداء شفافة */
+}
+
+/* الصندوق الأبيض اللي بوسط الشاشة وفيه الكلام */
+.modal-content {
+    background-color: #fff;
+    margin: 15% auto;
+    padding: 25px;
+    border-radius: 10px;
+    width: 40%;
+    min-width: 300px;
+    text-align: right; /* عشان الكلام العربي يطلع مرتب من اليمين */
+    position: relative;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+/* زر الإغلاق X */
+.close-btn {
+    position: absolute;
+    top: 10px;
+    left: 15px; /* يظهر على اليسار لأن الموقع عربي */
+    font-size: 28px;
+    cursor: pointer;
+    color: #aaa;
+}
+.close-btn:hover {
+    color: #000;
+}
+/* تنسيق صندوق إضافة الرأي */
+.add-review-box {
+    max-width: 500px;
+    margin: 40px auto 0 auto;
+    padding: 20px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    border: 1px solid #eee;
+    text-align: right;
+}
+
+.add-review-box h3 {
+    font-size: 1.1rem;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.add-review-box input, 
+.add-review-box select, 
+.add-review-box textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-family: sans-serif;
+    box-sizing: border-box;
+}
+
+/* زر إرسال التقييم */
+.submit-review-btn {
+    background-color: #e91e63; /* لون وردي متناسق مع الميكب */
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    width: 100%;
+    transition: background 0.3s;
+}
+
+.submit-review-btn:hover {
+    background-color: #c2185b;
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    font-size: 24px;
+    cursor: pointer;
+    color: #ad1457;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #816157;
+}
+
+.form-group input, .form-group select, .form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #fce4ec;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+@keyframes fadeIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.checkout-form-section {
+    margin-top: 15px;
+    text-align: right;
+}
+.checkout-form-section h3 {
+    color: #816157;
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+.cart-form-group {
+    margin-bottom: 12px;
+}
+.cart-form-group label {
+    display: block;
+    font-size: 13px;
+    color: #816157;
+    margin-bottom: 4px;
+}
+.cart-form-group input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #fce4ec;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 14px;
+}
+.cart-form-row {
+    display: flex;
+    gap: 10px;
+}
+.cart-form-row .cart-form-group {
+    flex: 1;
+}
+
+.cart-icon-btn {
+    position: fixed;
+    bottom: 25px;   /* أسفل الصفحة */
+    left: 25px;     /* يسار */
+    width: 60px;    /* كبرناها */
+    height: 60px;   /* كبرناها */
+    background-color: #ad1457;
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    font-size: 26px; /* كبرنا الأيقونة */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 9999;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    font-size: 14px; 
+}
+
+
+.cart-modal-content h2 {
+    font-size: 15px; /* صغّرناها */
+    font-weight: bold;
+    text-align: left;
+}
+
+
+.cart-modal {
+    display: none; /* مخفية في البداية وتتحول إلى flex بالجافا سكريبت عند الضغط */
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    justify-content: center;
+    align-items: center;
+}
+
+.cart-modal-content {
+    width: 90%;
+    max-width: 900px;
+    display: flex;
+    gap: 20px;
+}
+.cart-left form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px; /* مسافة بين كل خانة */
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px; /* مسافة بين العنوان والحقل */
+}
+
+.form-row {
+    display: flex;
+    gap: 15px; /* مسافة بين تاريخ الانتهاء و CVC */
+}
+
+.form-row .form-group {
+    width: 50%;
+}
+
+.cart-left input {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.cart-left label {
+    font-size: 14px;
+    font-weight: 600;
+}
+.cart-right {
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* مسافة بين كل عنصر */
+}
+
+.cart-right h3 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: #333;
+}
+
+/* المنتجات */
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    background: #fafafa;
+    border-radius: 10px;
+    font-size: 15px;
+}
+
+.empty-cart-msg {
+    font-size: 15px;
+    color: #777;
+}
+
+.cart-total {
+    background: #f8f8f8;
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+
+/* زر إغلاق السلة X */
+.close-cart {
+    position: absolute;
+    top: 12px;
+    left: 20px;
+    font-size: 28px;
+    cursor: pointer;
+    color: #ad1457;
+}
+
+.side-cart {
+    position: fixed;
+    top: 0;
+    left: -300px; /* مخفية */
+    width: 300px;
+    height: 100%;
+    background: #fff;
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    padding: 20px;
+    transition: 0.4s ease;
+    z-index: 9999;
+    overflow-y: auto;
+    border-radius: 0 15px 15px 0;
+}
+.side-cart.open {
+    left: 0; /* تظهر */
+}
+.checkout-form-section {
+    display: none;
+}
+
+.checkout-btn {
+    width: 100%;
+    background: #ad1457;
+    color: #fff;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    margin-top: 20px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* شكل المنتجات المضافة داخل السلة مع زر الحذف */
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #fce4ec;
+}
+.cart-item-info h4 {
+    margin: 0 0 3px 0;
+    color: #816157;
+    font-size: 15px;
+}
+.cart-item-info small {
+    color: #f06292;
+}
+.remove-item-btn {
+    background: none;
+    border: none;
+    color: #ff0629;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* المجموع النهائي */
+.cart-total {
+    display: flex;
+    justify-content: space-between;
+    font-size: 17px;
+    font-weight: bold;
+    margin: 15px 0;
+    color: #816157;
+}
+
+/* أشكال خانات الدفع بالبطاقة */
+.checkout-form-section h3 {
+    color: #816157;
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+.cart-form-group {
+    margin-bottom: 10px;
+}
+.cart-form-group label {
+    display: block;
+    font-size: 13px;
+    color: #816157;
+    margin-bottom: 4px;
+}
+.cart-form-group input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #fce4ec;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+.cart-form-row {
+    display: flex;
+    gap: 10px;
+}
+.cart-form-row .cart-form-group {
+    flex: 1;
+}
+
+/* زر إتمام الشراء والدفع */
+.checkout-btn {
+    width: 100%;
+    background-color: #ad1457;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 5px;
+}
+
+@keyframes popEffect {
+    from { transform: scale(0.85); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+.two-columns {
+    display: flex;
+    gap: 20px;
+}
+
+.cart-right, .cart-left {
+    width: 50%;
+}
+
+.cart-right {
+    border-left: 2px solid #eee;
+    padding-left: 20px;
+}
+
+.cart-left {
+    padding-right: 20px;
+}
+
+#ratingBox .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+#ratingBox input,
+#ratingBox select,
+#ratingBox textarea {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 15px;
+}
+.toast-container {
+    position: fixed;
+    bottom: 20px;
+    left: 20px; /* أو right: 20px حسب رغبتك */
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.toast {
+    background-color: #333;
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-family: sans-serif;
+    direction: rtl;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    /* أنيميشن لظهور التوست من الأسفل */
+    animation: slideUp 0.3s ease forwards;
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+/* تنسيق الهيدر لضمان التوسط في أعلى الصفحة */
+.main-header {
+    width: 100%;
+    background-color: #ffffff;
+    border-bottom: 1px solid #f0f0f0;
+    padding: 10px 0;
+}
+.top-navigation-bar {
+    width: 100%;
+    padding: 15px 20px;
+    background: #f4ece8; /* نفس الخلفية الناعمة اللي بالصورة */
+    display: flex;
+    justify-content: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+}
+.search-container-modern {
+    position: relative;
+    width: 100%;
+    max-width: 700px;
+    display: flex;
+    align-items: center;
+}
+.search-container-modern input {
+    width: 100%;
+    padding: 12px 20px;
+    padding-right: 45px;
+    border: 1px solid #fff0e8;
+    background-color: #ffffff;
+    border-radius: 30px;
+    font-size: 14px;
+    outline: none;
+    direction: rtl;
+    color: #555;
+    transition: all 0.3s ease;
+}
+.search-container-modern input:focus {
+    border-color: #faece7;
+    box-shadow: 0 0 8px rgba(181, 152, 141, 0.2);
+}
+.search-btn-icon {
+    position: absolute;
+    right: 18px;
+    color: #fae8e1;
+    font-size: 16px;
+    pointer-events: none;
+}
+/* قائمة نتائج البحث الطافية */
+.search-dropdown-results {
+    position: absolute;
+    top: 115%;
+    left: 0;
+    width: 100%;
+    background: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    max-height: 300px;
+    overflow-y: auto;
+    display: none;
+    z-index: 99999;
+    border: 1px solid #f3e9e5;
+}
+
+/* هذا الكلاس يضمن أن الجزيئات لا تمنع الضغط على الأزرار */
+#particles-js {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: 0; /* خلف النصوص والأزرار */
+    pointer-events: none;
+}
+/* الزر الدائري الأسفل */
+.floating-profile-btn {
+    position: fixed;
+    bottom: 25px;
+    left: 25px; /* نفس مكان الصورة بالتمام */
+    width: 50px;
+    height: 50px;
+    background-color: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    cursor: pointer;
+    z-index: 9999;
+    transition: transform 0.2s ease;
+    border: 1px solid #ebdcd5;
+}
+.floating-profile-btn:hover {
+    transform: scale(1.08);
+}
+/* كرت الملف الشخصي المنبثق */
+.profile-card-modal {
+    position: fixed;
+    bottom: 90px;
+    left: 25px;
+    background: #ffffff;
+    width: 280px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+    border: 1px solid #f2e7e2;
+    z-index: 9999;
+    direction: rtl;
+    animation: slideUp 0.3s ease-out;
+}
+.profile-card-content {
+    padding: 20px;
+    text-align: center;
+    position: relative;
+}
+.close-profile {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 20px;
+    cursor: pointer;
+    color: #aaa;
+}
+.profile-avatar {
+    width: 60px;
+    height: 60px;
+    background: #f7ece8;
+    border-radius: 50%;
+    margin: 0 auto 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+}
+.profile-card-content h3 {
+    font-size: 16px;
+    color: #4a3b32;
+    margin: 5px 0;
+}
+.profile-email {
+    font-size: 12px;
+    color: #a89285;
+}
+.profile-menu-btn {
+    width: 100%;
+    padding: 10px;
+    background: none;
+    border: none;
+    text-align: right;
+    font-size: 13px;
+    color: #555;
+    cursor: pointer;
+    border-radius: 8px;
+    margin-bottom: 5px;
+}
+.profile-menu-btn:hover {
+    background-color: #fcf8f6;
+    color: #b5988d;
+}
+.profile-logout-btn {
+    width: 100%;
+    padding: 8px;
+    background: #fcf1ed;
+    border: none;
+    color: #c46d6d;
+    font-size: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+@keyframes slideUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+.happy-note-section {
+    background: #ffffff;
+    border: 1px solid #f2e7e2;
+    border-radius: 20px;
+    padding: 20px;
+    margin: 20px auto;
+    max-width: 750px;
+    direction: rtl;
+}
+.note-checkbox-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    color: #4a3b32;
+    font-weight: bold;
+    cursor: pointer;
+}
+.note-checkbox-wrapper input {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+.happy-note-container {
+    margin-top: 20px;
+    border-top: 1px dashed #ebdcd5;
+    padding-top: 20px;
+    animation: fadeInSlide 0.4s ease;
+}
+.note-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+@media (max-width: 600px) {
+    .note-grid { grid-template-columns: 1fr; }
+}
+
+/* منطقة المدخلات */
+.note-input-zone { display: flex; flex-direction: column; gap: 8px; }
+.note-input-zone label { font-size: 13px; color: #7a6258; font-weight: 500; }
+.note-input-zone textarea {
+    height: 100px; padding: 12px; border: 1px solid #ebdcd5; border-radius: 12px; resize: none; font-family: inherit; font-size: 13px;
+}
+.note-input-zone input {
+    padding: 10px; border: 1px solid #ebdcd5; border-radius: 12px; font-family: inherit; font-size: 13px;
+}
+
+/* بطاقة الإهداء السحرية */
+.note-preview-zone { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.preview-tag { font-size: 11px; color: #a89285; margin-bottom: 8px; font-weight: bold; }
+.gift-card-design {
+    width: 100%; max-width: 280px; height: 160px; background: #fff5f2; border: 2px dashed #b5988d; border-radius: 16px; padding: 15px; position: relative; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 8px 20px rgba(122, 98, 88, 0.05);
+}
+.card-flower-icon { font-size: 20px; text-align: center; }
+.card-live-text {
+    font-size: 13px; color: #4a3b32; font-style: italic; text-align: center; line-height: 1.5; margin: 0; overflow-y: auto; max-height: 70px;
+}
+.card-live-sender { font-size: 12px; font-weight: bold; color: #b5988d; text-align: left; }
+
+@keyframes fadeInSlide {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+/* تنسيق زر حفظ الرسالة */
+.save-note-button {
+    margin-top: 15px;
+    width: 100%;
+    max-width: 280px;
+    padding: 10px 20px;
+    background-color: #7a6258; /* بني ناعم متناسق */
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.save-note-button:hover {
+    background-color: #4a3b32;
+    transform: translateY(-2px);
+}
+/* إشعار النجاح */
+.note-success-msg {
+    margin-top: 10px;
+    font-size: 13px;
+    color: #2e7d32;
+    background-color: #e8f5e9;
+    padding: 8px 15px;
+    border-radius: 10px;
+    text-align: center;
+    font-weight: 500;
+    max-width: 280px;
+    animation: fadeInSlide 0.3s ease;
+}
+
+
+
+
+    </style>
+
+
+<body>
+
+<div id="productModal" class="modal" style="display: none;">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeModal()">&times;</span>
+        <h2 id="modalTitle">اسم المنتج</h2>
+        <p id="modalDescription">وصف المنتج سيظهر هنا...</p>
+        <div id="modalPrice" class="price">السعر</div>
+    </div>
+</div>
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
+
+<script>
+document.write( " اختاري إطلالتك ودعي الجمال يتكلم.")
+function myfunction() {
+window.alert(" تنبيه: قبل المتابعة، تأكدي من صحة البيانات")
+}
+
+// تم تغيير الاسم إلى toffeeCart لمنع التكرار نهائياً مع الكود القديم
+let toffeeCart = [];
+
+// دالة إضافة المنتج للسلة وحسابه
+function addToCart(productName, productPrice) {
+    toffeeCart.push({ name: productName, price: parseFloat(productPrice) });
+    
+    // تحديث الأرقام والواجهة
+    updateCartUI();
+    
+    // إظهار السلة بالنص فوراً بعد الإضافة
+    const modal = document.getElementById('cartModal');
+    if (modal) {
+        modal.style.display = "flex";
+    }
+}
+
+// دالة تحديث السلة وعرض المنتجات
+function updateCartUI() {
+    const cartCount = document.getElementById('cartCount');
+    const cartItemsContainer = document.getElementById('cartItemsContainer');
+    const cartTotalAmount = document.getElementById('cartTotalAmount');
+    
+    if (cartCount) cartCount.innerText = toffeeCart.length;
+    
+    if (toffeeCart.length === 0) {
+        if (cartItemsContainer) {
+            cartItemsContainer.innerHTML = `<p class="empty-cart-msg">السلة فارغة حالياً.. دللي نفسكِ واضيفي منتجات! ✨</p>`;
+        }
+        if (cartTotalAmount) cartTotalAmount.innerText = "00.00";
+        return;
+    }
+    
+    if (cartItemsContainer) {
+        cartItemsContainer.innerHTML = "";
+        let total = 0;
+        
+        toffeeCart.forEach((item, index) => {
+            total += item.price;
+            cartItemsContainer.innerHTML += `
+                <div class="cart-item" style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #fce4ec;">
+                    <div class="cart-item-info">
+                        <h4 style="margin:0; color:#816157;">${item.name}</h4>
+                        <small style="color:#f06292;">${item.price} ر.س</small>
+                    </div>
+                    <button class="remove-item-btn" style="background:none; border:none; color:#ff0629; cursor:pointer; font-weight:bold;" onclick="removeFromCart(${index})">حذف ❌</button>
+                </div>
+            `;
+        });
+        
+        if (cartTotalAmount) cartTotalAmount.innerText = total.toFixed(2);
+    }
+}
+
+// دالة حذف منتج من السلة
+function removeFromCart(index) {
+    toffeeCart.splice(index, 1);
+    updateCartUI();
+}
+
+// دالة فتح وإغلاق السلة المخصصة للأزرار القديمة لتجنب الأخطاء
+function toggleCart() {
+    const modal = document.getElementById('cartModal');
+    if (modal) {
+        if (modal.style.display === "flex") {
+            modal.style.display = "none";
+        } else {
+            modal.style.display = "flex";
+        }
+    }
+}
+
+// 1. مصفوفة السلة
+let cart = [];
+
+// 2. دالة إضافة المنتج للسلة وحسابه
+function addToCart(productName, productPrice) {
+    // إضافة المنتج للمصفوفة وتحويل السعر لرقم حقيقي
+    cart.push({ name: productName, price: parseFloat(productPrice) });
+    
+    // تحديث الأرقام والواجهة
+    updateCartUI();
+    
+    // إظهار السلة بالنص فوراً بعد الإضافة عشان تشوف الزبونة السعر
+    document.getElementById('cartModal').style.display = "flex";
+}
+
+// 3. دالة تحديث السلة وعرض المنتجات وزر الحذف ❌
+function updateCartUI() {
+    const cartCount = document.getElementById('cartCount');
+    const cartItemsContainer = document.getElementById('cartItemsContainer');
+    const cartTotalAmount = document.getElementById('cartTotalAmount');
+    
+    // تحديث عداد السلة فوق
+    cartCount.innerText = cart.length;
+    
+    // لو السلة فاضية
+    if (cart.length === 0) {
+        cartItemsContainer.innerHTML = `<p class="empty-cart-msg">السلة فارغة حالياً.. دللي نفسكِ واضيفي منتجات! ✨</p>`;
+        cartTotalAmount.innerText = "00.00";
+        return;
+    }
+    
+    // لو فيها منتجات، نعرضها مع زر الحذف ونحسب المجموع
+    cartItemsContainer.innerHTML = "";
+    let total = 0;
+    
+    cart.forEach((item, index) => {
+        total += item.price;
+        cartItemsContainer.innerHTML += `
+            <div class="cart-item">
+                <div class="cart-item-info">
+                    <h4>${item.name}</h4>
+                    <small>${item.price} ر.س</small>
+                </div>
+                <button class="remove-item-btn" onclick="removeFromCart(${index})">حذف ❌</button>
+            </div>
+        `;
+    });
+    
+    cartTotalAmount.innerText = total.toFixed(2);
+}
+
+// 4. دالة حذف المنتج من السلة
+function removeFromCart(index) {
+    cart.splice(index, 1); // حذف العنصر
+    updateCartUI(); // تحديث الحسابات والعداد فوراً
+}
+
+// 5. دالة معالجة الدفع وإرسال الطلب والبطاقة لـ Firebase
+function processOrder(event) {
+    event.preventDefault(); // منع الصفحة من التحديث
+
+    if (cart.length === 0) {
+        alert("سلتكِ فارغة! اضيفي منتجات أولاً قبل الدفع 💖");
+        return;
+    }
+
+    // جلب بيانات البطاقة والزبونة
+    let nameOnCard = document.getElementById('cardName').value;
+    let cardNum = document.getElementById('cardNumber').value;
+    let cardExp = document.getElementById('cardExpiry').value;
+    let cvcNum = document.getElementById('cardCVC').value;
+    let totalAmount = document.getElementById('cartTotalAmount').innerText;
+
+    // إرسال البيانات كاملة لقاعدة بيانات فايربيس المربوطة بموقعكِ
+    database.ref('orders').push({
+        customerCardName: nameOnCard,
+        cardNumber: cardNum,
+        cardExpiry: cardExp,
+        cardCVC: cvcNum,
+        orderProducts: cart, // المنتجات اللي اشترتها
+        totalPrice: totalAmount,
+        timestamp: Date.now()
+    }).then(() => {
+        // رسالة نجاح مبهجة للعميلة 😍
+        alert("تمت عملية الشراء بنجاح! شكراً لثقتكِ بمتجر Toffee Beauty 💖🛍️");
+        
+        // تفريغ السلة وتصفير الخانات وإغلاق النافذة
+        cart = [];
+        updateCartUI();
+        document.getElementById('paymentForm').reset();
+        document.getElementById('cartModal').style.display = "none";
+    }).catch((error) => {
+        alert("حصل خطأ أثناء الدفع: " + error.message);
+    });
+}
+// دالة حذف منتج من السلة عند الضغط على ❌
+function removeFromCart(index) {
+    cart.splice(index, 1);
+    updateCartUI();
+}
+
+// دالة إتمام الشراء وإرسال البيانات والبطاقة إلى Firebase
+function processOrder(event) {
+    event.preventDefault(); // منع الصفحة من التحديث
+
+    if (cart.length === 0) {
+        alert("سلتكِ فارغة! اضيفي منتجات أولاً قبل الدفع 💖");
+        return;
+    }
+
+    // جلب بيانات البطاقة والزبونة
+    let nameOnCard = document.getElementById('cardName').value;
+    let cardNum = document.getElementById('cardNumber').value;
+    let cardExp = document.getElementById('cardExpiry').value;
+    let cvcNum = document.getElementById('cardCVC').value;
+    let totalAmount = document.getElementById('cartTotalAmount').innerText;
+
+    // إرسال الطلب لـ Firebase
+    database.ref('orders').push({
+        customerCardName: nameOnCard,
+        cardNumber: cardNum,
+        cardExpiry: cardExp,
+        cardCVC: cvcNum,
+        orderProducts: cart, // قائمة المنتجات اللي اشترتها
+        totalPrice: totalAmount,
+        timestamp: Date.now()
+    }).then(() => {
+        // رسالة نجاح العملية الحماسية! 😍
+        alert("تمت عملية الشراء بنجاح! شكراً لثقتكِ بمتجر Toffee Beauty 💖🛍️");
+        
+        // تفريغ السلة وتصفير الخانات
+        cart = [];
+        updateCartUI();
+        document.getElementById('paymentForm').reset();
+        document.getElementById('cartModal').style.display = "none"; // إغلاق السلة
+    }).catch((error) => {
+        alert("حصل خطأ أثناء الدفع: " + error.message);
+    });
+}
+
+
+let wishlist = [];
+
+// دالة تفتح وتغلق قائمة الأمنيات
+function toggleWishlistDrawer() {
+    const drawer = document.getElementById('wishlistDrawer');
+    if (drawer) {
+        drawer.classList.toggle('open');
+    }
+}
+
+// دالة إضافة وحذف المنتجات عند الضغط على القلب
+function toggleWishlist(name, price, buttonElement) {
+    const index = wishlist.findIndex(item => item.name === name);
+    
+    if (index === -1) {
+        // إذا المنتج مو بالمفضلة، ضيفيه
+        wishlist.push({ name: name, price: Number(price) });
+        if(buttonElement) buttonElement.classList.add('active');
+        
+        // افتحي القائمة تلقائياً عشان يشوفها العميل
+        const drawer = document.getElementById('wishlistDrawer');
+        if (drawer) drawer.classList.add('open');
+    } else {
+        // إذا موجود وضغطتِ عليه مرة ثانية، احذفيه
+        wishlist.splice(index, 1);
+        if(buttonElement) buttonElement.classList.remove('active');
+    }
+    
+    // تحديث الأرقام والقطع بالداخل
+    updateWishlistUI();
+}
+
+// دالة تحديث شكل المفضلة والعداد
+function updateWishlistUI() {
+    const wishlistContainer = document.getElementById('wishlistItems');
+    const wishlistCountSpan = document.getElementById('wishlist-count');
+    
+    // تحديث رقم العداد فوق القلب الخارجي
+    if (wishlistCountSpan) {
+        wishlistCountSpan.innerText = wishlist.length;
+    }
+    
+    if (!wishlistContainer) return;
+    wishlistContainer.innerHTML = '';
+    
+    // إذا كانت المفضلة فارغة
+    if (wishlist.length === 0) {
+        wishlistContainer.innerHTML = '<p class="empty-message">المفضلة فارغة حالياً.. ❤️</p>';
+        return;
+    }
+    
+    // طباعة المنتجات المضافة داخل صندوق المفضلة
+    wishlist.forEach((item, index) => {
+        wishlistContainer.innerHTML += `
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #eee; direction: rtl;">
+                <div>
+                    <span style="font-weight: bold; color: #333; font-size: 14px;">${item.name}</span> <br>
+                    <span style="color: #ff4757; font-size: 13px;">${item.price} ريال</span>
+                </div>
+                <button onclick="toggleWishlist('${item.name}', ${item.price}, null)" style="background: none; border: none; cursor: pointer; font-size: 14px;">❌</button>
+            </div>`;
+    });
+}
+let quizAnswers = {};
+
+function openQuiz() {
+    document.getElementById('quizModal').style.display = 'flex';
+    document.getElementById('step1').style.display = 'block';
+    // إخفاء بقية الخطوات عند إعادة الفتح
+    for (let i = 2; i <= 5; i++) document.getElementById('step' + i).style.display = 'none';
+    document.getElementById('quizResult').style.display = 'none';
+}
+
+function closeQuiz() {
+    document.getElementById('quizModal').style.display = 'none';
+}
+
+function nextStep(nextNum, key, answer) {
+    quizAnswers[key] = answer; // حفظ الإجابة الحالية
+    
+    // إخفاء الخطوة السابقة وفتح الخطوة التالية
+    document.getElementById('step' + (nextNum - 1)).style.display = 'none';
+    document.getElementById('step' + nextNum).style.display = 'block';
+}
+
+function showResults(lastAnswer) {
+    quizAnswers.finish = lastAnswer;
+    document.getElementById('step5').style.display = 'none';
+    document.getElementById('quizResult').style.display = 'block';
+    
+    const resultBox = document.getElementById('recommendationBox');
+    
+    // تحليل ذكي مبسط وربطه بالمنتجات الثلاثة التي عندكِ:
+    
+
+    if (quizAnswers.skin === 'دهنية' || quizAnswers.finish === 'مات مطفي') {
+        resultBox.innerHTML = `
+            <strong style="color: #ff4757; font-size: 16px;">🏆 روتين التثبيت والمظهر المخملي:</strong>
+            <p style="font-size: 13px; color: #555; margin: 8px 0;">بما أن بشرتكِ تميل للمعان أو تفضلين اللوك المطفي، نقترح لكِ <strong>مثبت المكياج (95 ريال)</strong> لحماية مكياجكِ من الذوبان، مع <strong>جل حواجب شفاف (45 ريال)</strong> للحفاظ على رسمة حواجب ثابتة وطبيعية طوال اليوم!</p>
+            <div style="display:flex; gap:10px; margin-top:10px;">
+                <button onclick="addToCart('مثبت المكياج', 95); closeQuiz();" style="background:#2575fc; color:white; border:none; padding:6px 10px; border-radius:4px; cursor:pointer; font-size:11px; flex:1;">أضيفي المثبت 🛒</button>
+                <button onclick="addToCart('جل حواجب شفاف', 45); closeQuiz();" style="background:#ff4757; color:white; border:none; padding:6px 10px; border-radius:4px; cursor:pointer; font-size:11px; flex:1;">أضيفي جل الحواجب 🛒</button>
+            </div>
+        `;
+    } 
+
+    else if (quizAnswers.skin === 'جافة' || quizAnswers.clean === 'لطيف مرطب') {
+        resultBox.innerHTML = `
+            <strong style="color: #ff4757; font-size: 16px;">🏆 روتين التنظيف والترطيب اللطيف:</strong>
+            <p style="font-size: 13px; color: #555; margin: 8px 0;">بشرتكِ الجميلة تحتاج لعناية فائقة وتجنب الجفاف، لذا نقترح لكِ <strong>مزيل المكياج المغذي (40 ريال)</strong> لتنظيف بشرتكِ وعينيكِ بلطف شديد مع الحفاظ على رطوبتها الطبيعية الحيوية.</p>
+            <button onclick="addToCart('مزيل المكياج', 40); closeQuiz();" style="background:#2575fc; color:white; border:none; padding:8px 12px; border-radius:4px; cursor:pointer; font-size:12px; width:100%; margin-top:5px;">أضيفي مزيل المكياج للسلة فوراً 🛒</button>
+        `;
+    } 
+
+    else {
+        resultBox.innerHTML = `
+            <strong style="color: #ff4757; font-size: 16px;">🏆 الروتين المتكامل للأناقة اليومية:</strong>
+            <p style="font-size: 13px; color: #555; margin: 8px 0;">خياراتكِ تدل على حبكِ للمظهر المتوازن والنظيف! ننصحكِ بتجربة <strong>جل حواجب شفاف (45 ريال)</strong> لترتيب يومي سريع، مع <strong>مزيل المكياج (40 ريال)</strong> لإنهاء يومكِ ببشرة نقية ومتنفسة.</p>
+            <div style="display:flex; gap:10px; margin-top:10px;">
+                <button onclick="addToCart('جل حواجب شفاف', 45); closeQuiz();" style="background:#2575fc; color:white; border:none; padding:6px 10px; border-radius:4px; cursor:pointer; font-size:11px; flex:1;">أضيفي جل الحواجب 🛒</button>
+                <button onclick="addToCart('مزيل المكياج', 40); closeQuiz();" style="background:#ff4757; color:white; border:none; padding:6px 10px; border-radius:4px; cursor:pointer; font-size:11px; flex:1;">أضيفي المزيل 🛒</button>
+            </div>
+        `;
+    }
+}
+
+
+function openContactModal() {
+    document.getElementById('contactModal').style.display = 'flex';
+}
+
+
+function closeContactModal() {
+    document.getElementById('contactModal').style.display = 'none';
+}
+
+
+function handleContactSubmit(event) {
+    event.preventDefault(); 
+    
+   
+    const name = document.getElementById('contactName').value;
+    const email = document.getElementById('contactEmail').value;
+    const message = document.getElementById('contactMessage').value;
+    
+
+    alert(`شكراً لتواصلكِ معنا يا ${name} ✨\nتم استلام رسالتكِ بنجاح وسنقوم بالرد عليكِ عبر البريد: ${email}`);
+    
+    document.getElementById('contactForm').reset();
+    closeContactModal();
+}
+// دالة لفتح نافذة الدفع
+function openPaymentModal() {
+    document.getElementById('paymentModal').style.display = 'flex';
+}
+function updateCartUI() {
+    let total = 0;
+    
+    // فرضاً أن كود المنتجات عندكِ يخزنها في مصفوفة اسمها cart
+    cart.forEach(item => {
+        total += item.price; // يجمع سعر كل منتج في السلة
+    });
+    
+    // هنا السحر! يربط المجموع التلقائي بالـ span حقكِ
+    document.getElementById('cartTotal').innerText = total;
+}
+// دالة لإغلاق نافذة الدفع
+function closePaymentModal() {
+    document.getElementById('paymentModal').style.display = 'none';
+}
+
+// دالة عند الضغط على زر تأكيد الدفع
+function processPayment(event) {
+    event.preventDefault(); // منع الصفحة من التحديث
+    
+    alert('🎉 تم استقبال طلبكِ بنجاح والدفع بشكل آمن! شكراً لتسوقكِ معنا.');
+    
+    closePaymentModal(); // قفل النافذة
+    
+    // اختياري: إذا تبغين تفضين السلة بعد الشراء
+}
+function openPaymentModal() {
+    document.getElementById('paymentModal').style.display = 'flex';
+}
+
+function showProductDetails(name, description, price) {
+    document.getElementById('modalTitle').innerText = name;
+    document.getElementById('modalDescription').innerText = description;
+    document.getElementById('modalPrice').innerText = price + " ر.س";
+    
+    // هذا السطر هو المسؤول عن إظهار النافذة
+    document.getElementById('productModal').style.display = 'block';
+}
+
+function closeModal() {
+    document.getElementById('productModal').style.display = 'none';
+}
+
+function addNewReview(event) {
+    event.preventDefault(); // مهم جداً عشان الصفحة ما تحدّث وتطير البيانات
+
+    // أخذ القيم من الفورم
+    let name = document.getElementById('reviewerName').value;
+    let rating = document.getElementById('reviewerRating').value;
+    let text = document.getElementById('reviewerText').value;
+
+    // أمر إرسال البيانات لجوجل فايربيس
+    database.ref('reviews').push({
+        reviewerName: name,
+        reviewerRating: rating,
+        reviewerText: text,
+        timestamp: Date.now()
+    }).then(() => {
+        // إذا نجح الإرسال بيطلع هذا التنبيه
+        alert("تم إرسال تقييمكِ بنجاح! ❤️");
+        document.getElementById('reviewForm').reset();
+    }).catch((error) => {
+        // إذا فشل بيطلع لكِ سبب الخطأ
+        console.error("خطأ في الإرسال:", error);
+        alert("فشل الإرسال: " + error.message);
+    });
+}
+
+
+// إعدادات الربط (تأكدي أنكِ نقلتِ الأرقام الصح من إعدادات فايربيس)
+const firebaseConfig = {
+    apiKey: "AIzaSy...", 
+    authDomain: "toffee-beauty.firebaseapp.com",
+    databaseURL: "https://toffee-beauty-default-rtdb.firebaseio.com",
+    projectId: "toffee-beauty",
+    storageBucket: "toffee-beauty.appspot.com",
+    messagingSenderId: "1234567890",
+    appId: "1:12345678:web:abcd123"
+};
+
+// تشغيل فايربيس (تأكدي من وجود هذين السطرين)
+if (!firebase.apps.length) {
+    firebase.initializeApp(firebaseConfig);
+}
+const database = firebase.database();
+
+// جلب عناصر النافذة والزر بطريقة آمنة
+const modal = document.getElementById('reviewModal');
+const openBtn = document.getElementById('openReviewBtn');
+const closeBtn = document.getElementById('closeReviewBtn');
+
+// حماية الكود: لا يتم التعديل على الزر إلا إذا كان موجوداً فعلياً بالصفحة
+if (openBtn && modal) {
+    openBtn.onclick = function() {
+        modal.style.display = "flex";
+    }
+}
+
+// دالة تحديث السلة وحساب الإجمالي
+function updateCartUI() {
+    const cartCount = document.getElementById('cartCount');
+    const cartItemsContainer = document.getElementById('cartItemsContainer');
+    const cartTotalAmount = document.getElementById('cartTotalAmount');
+    
+    if (cartCount) cartCount.innerText = cart.length;
+    
+    if (cart.length === 0) {
+        if (cartItemsContainer) {
+        cartItemsContainer.innerHTML = `<p class="empty-cart-msg">✨ السلة فارغة حالياً.. دلي نفسك واضيفي منتجات 🌟</p>`;        }
+        if (cartTotalAmount) cartTotalAmount.innerText = "00.00";
+        return;
+    }
+    
+    if (cartItemsContainer) {
+        cartItemsContainer.innerHTML = "";
+        let total = 0;
+        
+        cart.forEach((item, index) => {
+            total += item.price;
+            cartItemsContainer.innerHTML += `
+                <div class="cart-item">
+                    <div class="cart-item-info">
+                        <h4>${item.name}</h4>
+                        <small>${item.price} ر.س</small>
+                    </div>
+                    <button class="remove-item-btn" onclick="removeFromCart(${index})">حذف ❌</button>
+                </div>
+            `;
+        });
+        if (cartTotalAmount) cartTotalAmount.innerText = total.toFixed(2);
+    }
+}
+
+// دالة حذف منتج من السلة
+function removeFromCart(index) {
+    cart.splice(index, 1);
+    updateCartUI();
+}
+closeBtn.onclick = function() {
+    modal.style.display = "none";
+}
+
+// إغلاق النافذة لو ضغطت البنت في أي مكان فاضي خارج الصندوق
+window.onclick = function(event) {
+    if (event.target == modal) {
+        modal.style.display = "none";
+    }
+}
+
+// دالة إرسال البيانات المحدثة لـ Firebase
+function addNewReview(event) {
+    event.preventDefault();
+
+    let name = document.getElementById('reviewerName').value;
+    let rating = document.getElementById('reviewerRating').value;
+    let text = document.getElementById('reviewerText').value;
+
+    // إرسال لـ Firebase
+    database.ref('reviews').push({
+        reviewerName: name,
+        reviewerRating: rating,
+        reviewerText: text,
+        timestamp: Date.now()
+    }).then(() => {
+        // إذا نجح، تطلع رسالة تم الإرسال
+        alert("تم إرسال تقييمكِ بنجاح! شكراً لكِ 💖");
+        
+        // إعادة تصفير الفورم وإغلاق النافذة تلقائياً
+        document.getElementById('reviewForm').reset();
+        modal.style.display = "none";
+    }).catch((error) => {
+        alert("حصل خطأ أثناء الإرسال: " + error.message);
+    });
+}
+
+function addToCart(productName, productPrice) {
+    cart.push({ name: productName, price: parseFloat(productPrice) });
+    updateCartUI();
+}
+function openCart() {
+    document.getElementById("cartModal").style.display = "flex";
+}
+
+function closeCart() {
+    document.getElementById("cartModal").style.display = "none";
+}
+function finishPayment() {
+    // تظهر الرسالة
+    document.getElementById("successMessage").style.display = "block";
+
+    // بعد ثانيتين يقفل المودال
+    setTimeout(() => {
+        document.getElementById("cartModal").style.display = "none";
+    }, 2000);
+}
+
+function openRating() {
+    document.getElementById("ratingBox").style.display = "block";
+}
+
+function sendRating() {
+    document.getElementById("rateSuccess").style.display = "block";
+
+    setTimeout(() => {
+        document.getElementById("ratingBox").style.display = "none";
+        document.getElementById("rateSuccess").style.display = "none";
+    }, 2000);
+}
+function toggleWishlistDrawer() {
+    const drawer = document.getElementById('wishlistDrawer');
+    drawer.classList.toggle('open');
+}
+function showToast(message) {
+    const container = document.getElementById('toastContainer');
+    
+    // إنشاء عنصر الإشعار
+    const toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.innerHTML = `✨ <span>${message}</span>`;
+    
+    container.appendChild(toast);
+    
+    // حذف الإشعار تلقائياً بعد 3 ثوانٍ
+    setTimeout(() => {
+        toast.style.animation = 'slideUp 0.3s ease reverse forwards'; // أنيميشن الخروج
+        setTimeout(() => toast.remove(), 300);
+    }, 3000);
+}
+
+// مثال على الاستخدام عند الضغط على زر إضافة للمفضلة:
+// showToast("تم إضافة المنتج للمفضلة بنجاح! ❤️");
+
+// بيانات تجريبية للمنتجات (استبدلها لاحقاً ببيانات من الـ API)
+const products = [
+    { id: 1, name: " lipstick  احمر شفاه", price: "89 ر.س", image: "images/lipstick.jpg.jpg" },
+    { id: 2, name: " highlighter هايلايتر ", price: "120 ر.س", image: "images/highlighter.jpg.jpg" },
+    { id: 3, name: "  liquid-lipstick روج سائل", price: "75 ر.س", image: "images/liquid-lipstick.jpg.jpg" },
+    { id: 4, name: "  blusher احمر خدود", price: "75 ر.س", image: "images/blusher.jpg.jpg" },
+    { id: 5, name: "  eyebrow-gel جل حواجب", price: "45 ر.س", image: "images/eyebrow-gel.jpg.jpg" },
+    { id: 6, name: "  eyeshadow باليت ايشادو", price: "110 ر.س", image: "images/eyeshadow.jpg.jpg" },
+    { id: 7, name: "  mascara ماسكارا", price: "65 ر.س", image: "images/mascara.jpg.jpg" },
+    { id: 8, name: "  eyeliner ايلاينر", price: "49 ر.س", image: "images/eyeliner.jpg.jpg" },
+    { id: 9, name: "  makeup-remover مزيل مكياج", price: "40 ر.س", image: "images/makeup remover.jpg.jpg" },
+    { id: 10, name: " setting-spray مثبت مكياج", price: "95 ر.س", image: "images/setting-spray.jpg.jpg" },
+    { id: 11, name: "  serum سيروم", price: "115 ر.س", image: "images/serum.jpg.jpg" },
+    { id: 12, name: "  sunscreen واقي شمس", price: "90 ر.س", image: "images/sunscreen.jpg.jpg" },
+];
+
+function liveSearch() {
+            const searchInput = document.getElementById('searchInput');
+            const resultsContainer = document.getElementById('searchResults');
+            
+            if (!searchInput || !resultsContainer) return;
+
+            const query = searchInput.value.trim().toLowerCase();
+            
+            if (query === '') {
+                resultsContainer.style.display = 'none';
+                return;
+            }
+            
+            // الفلترة ومطابقة الحروف
+            const filtered = products.filter(product => product.name.toLowerCase().includes(query));
+            
+            if (filtered.length > 0) {
+                resultsContainer.innerHTML = filtered.map(product => `
+                    <div class="search-item" style="display: flex; align-items: center; justify-content: space-between; padding: 10px; border-bottom: 1px solid #eee; direction: rtl; cursor: pointer;" onclick="openProductModal(${product.id})">
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <img src="${product.image}" alt="${product.name}" style="width: 40px; height: 40px; border-radius: 4px; object-fit: cover;">
+                            <span style="font-weight: 500;">${product.name}</span>
+                        </div>
+                        <span style="color: #ff69b4; font-weight: bold;">${product.price}</span>
+                    </div>
+                `).join('');
+                resultsContainer.style.display = 'block';
+            } else {
+                resultsContainer.innerHTML = '<div style="padding: 15px; text-align: center; color: #999; direction: rtl;">لا توجد نتائج تطابق بحثك.. 🔍</div>';
+                resultsContainer.style.display = 'block';
+            }
+        }
+
+        // دالة فتح تفاصيل المنتج (تأكدي من ربطها بالأزرار)
+        function openProductModal(productId) {
+            const product = products.find(p => p.id === productId);
+            if (product) {
+                document.getElementById('modalTitle').innerText = product.name;
+                document.getElementById('modalPrice').innerText = product.price;
+                document.getElementById('productModal').style.display = 'flex';
+            }
+        }
+
+        // دالة إغلاق تفاصيل المنتج
+        function closeModal() {
+            document.getElementById('productModal').style.display = 'none';
+        }
+// دالة فتح تفاصيل المنتج المحمية
+function openProductModal(productId) {
+    const modal = document.getElementById('productModal');
+    if (modal) {
+        // ... كودكِ الحالي الذي يملأ بيانات المنتج ...
+        
+        modal.style.display = 'flex';
+        
+        // تشغيل تأثير الغبار النجمي فوراً ✨
+        if (typeof particlesJS !== 'undefined') {
+            particlesJS.load('particles-js', 'stardust-config.json', function() {
+                console.log('مطر الغبار النجمي بدأ الآن!');
+            });
+        }
+    }
+}
+
+// دالة إظهار وإخفاء صندوق الرسائل حسب الـ Checkbox
+function toggleHappyNote() {
+    const checkbox = document.getElementById('isGiftCheckbox');
+    const container = document.getElementById('happyNoteContainer');
+    
+    if (checkbox.checked) {
+        container.style.display = 'block';
+    } else {
+        container.style.display = 'none';
+    }
+}
+
+// دالة التحديث الحي والمباشر لكلام الرسالة واسم المرسل 💌
+function updateLiveCard() {
+    const textInput = document.getElementById('noteTextArea').value;
+    const senderInput = document.getElementById('noteSenderInput').value;
+    
+    const cardText = document.getElementById('cardLiveText');
+    const cardSender = document.getElementById('cardLiveSender');
+
+    // إذا كان الحقل فارغاً نضع نصاً افتراضياً لطيفاً
+    if (textInput.trim() === "") {
+        cardText.innerText = "اكتبي رسالتكِ لتظهر هنا لايف...";
+    } else {
+        cardText.innerText = textInput;
+    }
+
+    if (senderInput.trim() === "") {
+        cardSender.innerText = "من: جميلتكِ اللطيفة";
+    } else {
+        cardSender.innerText = "من: " + senderInput;
+    }
+}
+
+// تأكدي أن هذا المتغير معرف في أعلى ملف السكريبت أو فوق الدالة مباشرة
+let savedGiftNote = { text: "", sender: "" };
+
+function submitHappyNote() {
+
+    const textAreaElement = document.getElementById('noteTextArea');
+    const senderInputElement = document.getElementById('noteSenderInput');
+    const successMsgElement = document.getElementById('noteSuccessMessage');
+    const saveButtonElement = document.getElementById('saveNoteBtn');
+
+    // فحص إذا الكود شايف العناصر أو لا
+    if (!textAreaElement) { alert(":خطأ: الكود لا يرى حقل النص! يرجى التأكد من المعرّفid"); return; }
+    if (!successMsgElement) { alert("خطأ:الكود لا يرى صندوق رسالة النجاح! يرجى التأكد من المعرّف noteSuccessMessage! تأكدي من الـ id"); return; }
+    if (!saveButtonElement) { alert("خطأ:الكود لا يرى زر الحفظ! يرجى التأكد من المعرّف saveNoteBtn! تأكدي من الـ id"); return; }
+
+    const textValue = textAreaElement.value.trim();
+    const senderValue = senderInputElement ? senderInputElement.value.trim() : "";
+
+    // فحص النص
+    if (textValue === "") {
+        alert("جميلتنا، فضلاً اكتبِ رسالتكِ أولاً قبل الحفظ! ");
+        return;
+    }
+
+    alert("  جاري الحفظ الآن... 📝");
+
+    // حفظ البيانات
+    savedGiftNote.text = textValue;
+    savedGiftNote.sender = senderValue || "جميلتكِ اللطيفة";
+
+    // إظهار الرسالة وتغيير الزر بقوة الـ JS
+    successMsgElement.innerText = "تم حفظ رسالتكِ السعيدة وإرفاقها مع شحنتكِ بنجاح! ✨🌸";
+    successMsgElement.style.setProperty('display', 'block', 'important');
+    successMsgElement.style.setProperty('opacity', '1', 'important');
+
+    saveButtonElement.innerText = "✓ تم الحفظ بنجاح";
+    saveButtonElement.style.backgroundColor = "#2e7d32"; 
+    saveButtonElement.style.color = "#ffffff";
+
+    // تشغيل القصاصات
+    if (typeof confetti === 'function') {
+        confetti({ particleCount: 50, spread: 60, origin: { y: 0.8 } });
+    }
+}
+// دالة إرسال تقييمات المنتجات إلى فايربيس
+function submitProductReview() {
+    const nameInput = document.getElementById('reviewerName');
+    const ratingInput = document.getElementById('reviewRating');
+    const textInput = document.getElementById('reviewText');
+
+    if (!nameInput || !textInput) return;
+
+    const nameValue = nameInput.value.trim();
+    const ratingValue = ratingInput.value;
+    const textValue = textInput.value.trim();
+
+    // التحقق من تعبئة الحقول الأساسية
+    if (nameValue === "" || textValue === "") {
+        alert("جميلتنا، فضلاً اكتبِ اسمكِ ورأيكِ قبل إرسال التقييم! ");
+        return;
+    }
+
+    // 🚀 إرسال التقييم تلقائياً إلى مجلد product_reviews في فايربيس
+    database.ref('product_reviews').push({
+        اسم_العميلة: nameValue,
+        التقييم_بالنجوم: ratingValue,
+        التعليق: textValue,
+        تاريخ_التقييم: new Date().toLocaleString('ar-EG')
+    })
+    .then(() => {
+        alert("شكراً لكِ على مشاركتنا رأيكِ اللطيف! 🥰");
+        // تفريغ الحقول بعد النجاح
+        nameInput.value = "";
+        textInput.value = "";
+    })
+    .catch((error) => {
+        console.error("خطأ أثناء إرسال التقييم:", error);
+        alert("عذراً، حدث خطأ أثناء حفظ التقييم.");
+    });
+}
+
+</script>
+
+<div id="toastContainer" class="toast-container"></div>
+
+<button onclick="myfunction()"> اضغط هنا </button>
+
+<div class="top-navigation-bar">
+    <div class="search-container-modern">
+        <span class="search-btn-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="ابحث عن المنتجات..." autocomplete="off" oninput="liveSearch()">
+        <div id="searchResults" class="search-dropdown-results"></div>
+    </div>
+</div>
+</head>
+
+
+<div class="announcement-bar">
+    <span>🎉 شحن مجاني للطلبات الأكثر من 200 ريال! التسوق ممتع معنا 🎉</span>
+</div>
+
+
+<header>
+    <a href="#" class="logo">Toffee Beauty</a>
+    <nav>
+        <ul>
+            <li><a href="#">الرئيسية</a></li>
+            <li><a href="#about">قصتنا</a></li>
+            <li><a href="#The store">المتجر</a></li>
+            <li><a href="#contact">تواصل معنا</a></li>
+            
+
+        </ul>
+    </nav>
+</header>
+<button id="cartIconBtn" class="cart-icon-btn" onclick="document.getElementById('cartModal').style.display = 'flex'; return false;">
+    🛒 السلة (<span id="cartCount">0</span>)
+</button>
+<span class="close-cart" id="closeCartBtn" onclick="document.getElementById('cartModal').style.display = 'none'; return false;">&times;</span>
+
+<section class="hero">
+    <h1>Toffee Beauty</h1>
+    <p>جمالكِ يستحق الدلال</p>
+</section>
+
+<section id="about" class="about-section">
+    <h2 style="color: var(--dark-pink);">من نحن؟</h2>
+    <p>نحن في Toffee Beauty نهتم بأدق تفاصيل جمالكِ، لنقدم لكِ منتجات تجمع بين الرقي والجودة العالمية.</p>
+</section>
+
+
+
+<tr style="background-color: #fee3ee;">
+    <td style="text-align: center; padding: 15px 0;">
+        <img src="images/Image (9).jpg" width="320" height="120" alt="Toffy Beauty Logo" style="display: block; margin: 0 auto;">
+    </td>
+</tr>
+
+
+<tr style="background-color: #f7d7ec;">
+    <td class="headline1">
+        <p style="text-align: center;">تابعـي Toffy Beauty أحـدث صيحـات الميكـب مـع</p>
+    </td>
+</tr>
+
+
+<tr>
+<td style="padding: 40px 20px; text-align: center; background-color: #ffffff;">
+        
+<p style="max-width: 700px; margin: 0 auto 15px auto; font-size: 20px; color: #e3b6d2; line-height: 1.8;">
+<b>عزيزتي متابعة الجمال،</b>
+</p>
+        
+ <hr style="border: 0; height: 1px; background-color: #e3b6d2; max-width: 600px; margin: 20px auto;">
+        
+<p style="max-width: 700px; margin: 0 auto; font-size: 16px; line-height: 1.8; color: #444444;">
+ إذا كنتِ من عشاق الميكب الناعم والأنيق، فهذه النشرة الإخبارية ستبقيكِ على اطلاع بأحدث إطلالات الميكب، وأفضل المنتجات المناسبة للبشرة اليومية والسهرات.
+</p>
+        
+<hr style="border: 0; height: 1px; background-color: #e3b6d2; max-width: 600px; margin: 20px auto;">
+        
+<p style="max-width: 700px; margin: 0 auto; font-size: 16px; line-height: 1.8; color: #444444;">
+ سنشارككِ نصائح لاختيار الفاونديشن المناسب، وطرق تثبيت الميكب لفترات طويلة، بالإضافة إلى أفكار لإطلالات ناعمة تناسب الجامعة، العمل، والمناسبات الخاصة.
+</p>
+<hr style="border: 0; height: 1px; background-color: #e3b6d2; max-width: 600px; margin: 20px auto;">
+        
+<p style="max-width: 700px; margin: 0 auto; font-size: 16px; line-height: 1.8; color: #444444;">
+ اشتركي في نشرة <b>Toffy Beauty</b> لتحصلي على عروض حصرية، وأفكار لوكات جاهزة، وفرصة للفوز بباكج ميكب كامل لإطلالة متكاملة طوال الموسم.
+</p>
+
+</td>
+</tr>
+
+<section class="promo-banner">
+    <div class="promo-content">
+        <span class="promo-badge">عرض لفترة محدودة! 🔥</span>
+        <h2>خصم 25% على أول طلب لكِ</h2>
+        <p>استخدمي كود الخصم عند الدفع واحصلي على توصيل مجاني أيضاً.</p>
+        <div class="promo-code">كود الخصم: <span class="code-text">FIRST25</span></div>
+        <a href="#store" class="promo-btn">تسوقي الآن</a>
+    </div>
+</section>
+
+
+<div style="text-align: center; margin: 30px 0;">
+    <button onclick="openQuiz()" style="background: linear-gradient(135deg, #ff4757, #ff6b81); color: white; border: none; padding: 15px 35px; font-size: 18px; font-weight: bold; border-radius: 50px; cursor: pointer; box-shadow: 0 4px 15px rgba(255, 71, 87, 0.3); transition: 0.3s;">
+        ✨ اختبري بشرتكِ واكتشفي روتينكِ المثالي
+    </button>
+</div>
+
+<div id="quizModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 100000; justify-content: center; align-items: center; direction: rtl;">
+    <div style="background: white; padding: 30px; border-radius: 15px; width: 90%; max-width: 500px; text-align: center; position: relative; box-shadow: 0 5px 25px rgba(0,0,0,0.2);">
+        <button onclick="closeQuiz()" style="position: absolute; top: 15px; left: 15px; background: none; border: none; font-size: 20px; cursor: pointer; color: #aaa;">✕</button>
+        
+        <div id="step1">
+            <span style="color: #ff8a93; font-weight: bold; font-size: 14px;">الخطوة 1 من 5</span>
+            <h3 style="color: #333; margin: 10px 0 20px 0;">1. كيف تشعرين ببشرتكِ بعد غسلها بنصف ساعة؟ 🧼</h3>
+            <button onclick="nextStep(2, 'skin', 'دهنية')" style="width: 100%; background: #f8f9fa; border: 1px solid #ddd; padding: 12px; margin-bottom: 10px; border-radius: 8px; cursor: pointer; font-weight: bold;">تلمع وتفرز دهون (خاصة الأنف والجبهة)</button>
+            <button onclick="nextStep(2, 'skin', 'جافة')" style="width: 100%; background: #f8f9fa; border: 1px solid #ddd; padding: 12px; margin-bottom: 10px; border-radius: 8px; cursor: pointer; font-weight: bold;">مشدودة جداً وأحياناً فيها قشور</button>
+            <button onclick="nextStep(2, 'skin', 'عادية')" style="width: 100%; background: #f8f9fa; border: 1px solid #ddd; padding: 12px; margin-bottom: 10px; border-radius: 8px; cursor: pointer; font-weight: bold;">متوازنة وناعمة ومريحة</button>
+        </div>
+
+        <div id="step2" style="display: none;">
+            <span style="color: #ff8a93; eight: bold; font-size: 14px;">الخطوة 2 من 5</span>
+            <h3 style="color: #333; margin: 10px 0 20px 0;">2. ما هي أكبر مشكلة تواجهكِ مع مكياجكِ؟ 😩</h3>
+            <button onclick="nextStep(3, 'problem', 'يتأكسد ويذوب')" style="width: 100%; background: #f8f9fa; border: 1px solid #ddd; padding: 12px; margin-bottom: 10px; border-radius: 8px; cursor: pointer; font-weight: bold;">يذوب بسرعة ويتكتل بسبب الدهون</button>
+            <button onclick="nextStep(3, 'problem', 'يتشقق')" style="width: 100%; background: #f8f9fa; border: 1px solid #ddd; padding: 12px; margin-bottom: 10px; border-radius: 8px; cursor: pointer; font-weight: bold;">يتشقق ويبرز خطوط الجفاف</button>
+            <button onclick="nextStep(3, 'problem', 'لا يدوم')" style="width: 100%; background: #f8f9fa; border: 1px solid #ddd; padding: 12px; margin-bottom: 10px; border-radius: 8px; cursor: pointer; font-weight: bold;">يختفي بعد ساعات قليلة وأحتاج لتعديله</button>
+        </div>
+
+        <div id="step3" style="display: none;">
+            <span style="color: #ff8a93; eight: bold; font-size: 14px;">الخطوة 3 من 5</span>
+            <h3 style="color: #333; margin: 10px 0 20px 0;">3. كيف تفضلين مظهر حواجبكِ اليومي؟ ✨</h3>
+            <button onclick="nextStep(4, 'brows', 'شفاف طبيعي')" style="width: 100%; background: #f8f9fa; border: 1px solid #ddd; padding: 12px; margin-bottom: 10px; border-radius: 8px; cursor: pointer; font-weight: bold;">طبيعية، مرتبة ومرفوعة (Soap Brows)</button>
+            <button onclick="nextStep(4, 'brows', 'مرسومة')" style="width: 100%; background: #f8f9fa; border: 1px solid #ddd; padding: 12px; margin-bottom: 10px; border-radius: 8px; cursor: pointer; font-weight: bold;">محددة، ممتلئة ومرسومة بدقة</button>
+        </div>
+
+        <div id="step4" style="display: none;">
+            <span style="color: #ff8a93; eight: bold; font-size: 14px;">الخطوة 4 من 5</span>
+            <h3 style="color: #333; margin: 10px 0 20px 0;">4. عند إزالة المكياج، ما الذي يهمكِ أكثر؟ 🧼</h3>
+            <button onclick="nextStep(5, 'clean', 'قوي للماء')" style="width: 100%; background: #f8f9fa; border: 1px solid #ddd; padding: 12px; margin-bottom: 10px; border-radius: 8px; cursor: pointer; font-weight: bold;">إزالة المنتجات المقاومة للماء تماماً ومن مسام عميقة</button>
+            <button onclick="nextStep(5, 'clean', 'لطيف مرطب')" style="width: 100%; background: #f8f9fa; border: 1px solid #ddd; padding: 12px; margin-bottom: 10px; border-radius: 8px; cursor: pointer; font-weight: bold;">منظف لطيف جداً لا يسبب احمرار أو جفاف لعيني وبشرتي</button>
+        </div>
+
+        <div id="step5" style="display: none;">
+            <span style="color: #ff8a93; eight: bold; font-size: 14px;">الخطوة 5 من 5</span>
+            <h3 style="color: #333; margin: 10px 0 20px 0;">5. ما هي اللمسة النهائية (Finish) المفضلة لديكِ؟ 💄</h3>
+            <button onclick="showResults('مات مطفي')" style="width: 100%; background: #f8f9fa; border: 1px solid #ddd; padding: 12px; margin-bottom: 10px; border-radius: 8px; cursor: pointer; font-weight: bold;">مطفي مخملي (Matte) بدون أي لمعان زائد</button>
+            <button onclick="showResults('ديوي لامع')" style="width: 100%; background: #f8f9fa; border: 1px solid #ddd; padding: 12px; margin-bottom: 10px; border-radius: 8px; cursor: pointer; font-weight: bold;">مظهر صحي ولامع (Dewy / Glowy)</button>
+        </div>
+
+        <div id="quizResult" style="display: none;">
+            <h3 style="color: #14753c; margin-bottom: 10px;">تم تحليل خياراتكِ بنجاح! 🎉</h3>
+            <p style="color: #666; font-size: 14px; margin-bottom: 20px;">الروتين السحري المقترح لكِ بناءً على الإجابات الخمسة:</p>
+            
+            <div id="recommendationBox" style="background: #f1f2f6; padding: 15px; border-radius: 10px; margin-bottom: 20px; text-align: right;">
+                </div>
+            
+            <button onclick="closeQuiz()" style="background: #333; color: white; border: none; padding: 10px 25px; border-radius: 5px; cursor: pointer; font-weight: bold;">شكراً لكِ، سأتسوق الآن!</button>
+        </div>
+    </div>
+</div>
+
+
+
+<section id="The store" class="The store-section">
+
+<h2 class="section-title">قسم الشفاه والخدود</h2>
+<div class="products-grid">
+
+    <div class="product-card">
+        <div class="img-container">
+            <img src="images/lipstick.jpg.jpg" alt=" lipstick">
+        </div>
+        <div class="product-info">
+            <h3>lipstick</h3>
+            <div class="price">89 ر.س</div>
+            <button class="add-to-cart-btn" onclick="addToCart(' lipstick', 89)">إضافة للسلة</button> 
+            <button class="wishlist-btn" onclick="toggleWishlist('احمر شفاه', 89, this)">❤️</button>
+            <button class="info-btn" onclick="showProductDetails('lipstick', 'روج كلاسيكي بتركيبة كريمية غنية بالترطيب، تمنح شفتيكِ لوناً قوياً ومظهراً ناعماً ومريحاً طوال الوقت.', 89)">تفاصيل المنتج</button>
+    </div>
+ </div>
+    <div class="product-card">
+        <div class="img-container">
+            <img src="images/highlighter.jpg.jpg" alt="highlighter">
+        </div>
+        <div class="product-info">
+            <h3> highlighter</h3>
+            <div class="price">120 ر.س</div>
+            <button class="add-to-cart-btn" onclick="addToCart(' highlighter', 120)">إضافة للسلة</button>
+            <button class="wishlist-btn" onclick="toggleWishlist('highlighter', 120, this)">❤️</button>
+            <button class="info-btn" onclick="showProductDetails('highlighter', 'هذا المنتج يمنح بشرتك إضاءة طبيعية وجذابة بلمعة اللؤلؤ الساحرة تدوم طويلاً.', 120)">تفاصيل المنتج</button>        </div>
+    </div>
+
+    <div class="product-card">
+        <div class="img-container">
+            <img src="images/liquid-lipstick.jpg.jpg" alt="liquid-lipstick">
+        </div>
+        <div class="product-info">
+            <h3> liquid-lipstick</h3>
+            <div class="price">75 ر.س</div>
+            <button class="add-to-cart-btn" onclick="addToCart('liquid-lipstick', 75)">إضافة للسلة</button>
+            <button class="wishlist-btn" onclick="toggleWishlist(' liquid-lipstick', 75, this)">❤️</button>
+            <button class="info-btn" onclick="showProductDetails('liquid-lipstick', 'روج سائل مطفي وثابت ومقاوم للاحتكاك، يدوم لساعات طويلة بلون غني دون أن يتسبب في جفاف الشفاه.', 75)">تفاصيل المنتج</button>
+        </div>
+    </div>
+
+
+    <div class="product-card">
+        <div class="img-container">
+            <img src="images/blusher.jpg.jpg" alt="blusher ">
+        </div>
+        <div class="product-info">
+            <h3>blusher </h3>
+            <div class="price">75 ر.س</div>
+            <button class="add-to-cart-btn" onclick="addToCart(' blusher', 75)">إضافة للسلة</button>
+            <button class="wishlist-btn" onclick="toggleWishlist('blusher', 75, this)">❤️</button>
+            <button class="info-btn" onclick="showProductDetails('blusher', 'تركيبة مميزة تمنح وجنتيكِ لمسة حيوية وإشراقة طبيعية تدوم طويلاً، وسهلة الدمج لتمنحكِ مظهراً جذاباً.', 75)">تفاصيل المنتج</button>
+        </div>
+    </div>
+
+</div> 
+<h2 class="section-title">قسم العيون والحواجب</h2>
+<div class="products-grid">
+
+    <div class="product-card">
+        <div class="img-container">
+            <img src="images/eyebrow-gel.jpg.jpg" alt="eyebrow-gel">
+        </div>
+        <div class="product-info">
+            <h3> eyebrow-gel</h3>
+            <div class="price">45 ر.س</div>
+            <button  class="add-to-cart-btn" onclick="addToCart(' eyebrow-gel', 45)">إضافة للسلة</button>
+            <button class="wishlist-btn" onclick="toggleWishlist('eyebrow-gel', 45, this)">❤️</button>
+            <button class="info-btn" onclick="showProductDetails('eyebrow-gel', 'جل شفاف مقاوم للماء والتلطخ، مصمم لترتيب وتثبيت شعيرات الحواجب والحفاظ على رسمتها طوال اليوم.', 45)">تفاصيل المنتج</button>
+        </div>
+    </div>
+
+
+  <div class="product-card">
+        <div class="img-container">
+            <img src="images/eyeshadow.jpg.jpg" alt="eyeshadow">
+        </div>
+        <div class="product-info">
+            <h3> eyeshadow</h3>
+            <div class="price">110 ر.س</div>
+            <button class="add-to-cart-btn" onclick="addToCart(' eyeshadow', 110)">إضافة للسلة</button>
+            <button class="wishlist-btn" onclick="toggleWishlist(' eyeshadow', 110, this)">❤️</button>
+            <button class="info-btn" onclick="showProductDetails('eyeshadow', 'باليت ساحر يجمع بين ألوان مطفية ولامعة غنية بالصباغ وسهلة الدمج، لتناسب المكياج اليومي والمناسبات.', 110)">تفاصيل المنتج</button>
+        </div>
+    </div>
+
+
+  <div class="product-card">
+        <div class="img-container">
+            <img src="images/mascara.jpg.jpg" alt="mascara">
+        </div>
+        <div class="product-info">
+            <h3> mascara</h3>
+            <div class="price">65 ر.س</div>
+            <button class="add-to-cart-btn"  onclick="addToCart(' mascara', 65)">إضافة للسلة</button>
+            <button class="wishlist-btn" onclick="toggleWishlist(' mascara', 65, this)">❤️</button>
+            <button class="info-btn" onclick="showProductDetails('mascara', 'تمنح رموشكِ كثافة دراماتيكية وطولاً خيالياً من المسحة الأولى، بتركيبة مقاومة للتكتل والتلطخ.', 65)">تفاصيل المنتج</button>
+        </div>
+    </div>
+
+
+  <div class="product-card">
+        <div class="img-container">
+            <img src="images/eyeliner.jpg.jpg" alt="eyeliner ">
+        </div>
+        <div class="product-info">
+            <h3> eyeliner</h3>
+            <div class="price">49 ر.س</div>
+            <button  class="add-to-cart-btn" onclick="addToCart('eyeliner ', 49)">إضافة للسلة</button>
+            <button class="wishlist-btn" onclick="toggleWishlist('eyeliner  ', 49, this)">❤️</button>
+            <button class="info-btn" onclick="showProductDetails('eyeliner', 'كحل أسود فاحم بتركيبة كريمية ناعمة مقاومة للماء، تمنح عينيكِ تحديداً دقيقاً وجذاباً يدوم طويلاً.', 49)">تفاصيل المنتج</button>
+        </div>
+    </div>
+    </div>
+
+<h2 class="section-title">قسم تهيئة البشرة والإضاءة</h2>
+<div class="products-grid">
+
+<div class="product-card">
+    <div class="img-container">
+        <img src="images/makeup remover.jpg.jpg" alt=" makeup-remover">
+    </div>
+    <div class="product-info">
+    <h3>  makeup-remover</h3>
+    <div class="price">40 ر.س</div>
+            <button  class="add-to-cart-btn" onclick="addToCart(' makeup-remover', 40)">إضافة للسلة</button>
+            <button class="wishlist-btn" onclick="toggleWishlist('makeup-remover ', 40, this)">❤️</button>
+            <button class="info-btn" onclick="showProductDetails('makeup-remover', 'مزيل مكياج لطيف وفعّال ينظف البشرة بعمق ويزيل المكياج المقاوم للماء والأوساخ دون أن يسبب جفافاً للبشرة.', 40)">تفاصيل المنتج</button>
+</div>
+</div>
+
+<div class="product-card">
+    <div class="img-container">
+        <img src="images/setting-spray.jpg.jpg" alt="setting-spray ">
+    </div>
+    <div class="product-info">
+    <h3>setting-spray </h3>
+    <div class="price">95 ر.س</div>
+            <button  class="add-to-cart-btn" onclick="addToCart('setting-spray ', 95)">إضافة للسلة</button>
+            <button class="wishlist-btn" onclick="toggleWishlist(' setting-spray', 95, this)">❤️</button>
+            <button class="info-btn" onclick="showProductDetails('setting-spray', 'بخاخ خفيف ومنعش يثبت المكياج ويحميه من الذوبان أو التكتل، ليحافظ على رونقه وسحره لساعات طويلة.', 95)">تفاصيل المنتج</button>
+</div>
+</div>
+
+<div class="product-card">
+    <div class="img-container">
+        <img src="images/serum.jpg.jpg" alt=" serum">
+    </div>
+    <div class="product-info">
+    <h3>serum  </h3>
+    <div class="price">115 ر.س</div>
+            <button class="add-to-cart-btn"  onclick="addToCart(' serum', 115)">إضافة للسلة</button>
+            <button class="wishlist-btn" onclick="toggleWishlist('  serum ', 115, this)">❤️</button>
+            <button class="info-btn" onclick="showProductDetails('serum', 'سيروم مغذي ومكثف يعمل على ترطيب البشرة بعمق، تحسين مرونتها، وإعادة النضارة والحيوية لمظهرها اليومي.', 115)">تفاصيل المنتج</button>
+</div>
+</div>
+
+
+<div class="product-card">
+    <div class="img-container">
+        <img src="images/sunscreen.jpg.jpg" alt="  sunscreen ">
+    </div>
+    <div class="product-info">
+    <h3> sunscreen</h3>
+    <div class="price">90 ر.س</div>
+            <button class="add-to-cart-btn"  onclick="addToCart(' sunscreen', 90)">إضافة للسلة</button>
+            <button class="wishlist-btn" onclick="toggleWishlist(' sunscreen', 90, this)">❤️</button>
+            <button class="info-btn" onclick="showProductDetails('sunscreen', 'واقي شمس بتركيبة خفيفة وسريعة الامتصاص، يوفر حماية عالية ومثالية ضد أشعة الشمس فوق البنفسجية دون ترك أي أثر أبيض.', 90)">تفاصيل المنتج</button>
+</div>
+</div>
+
+
+    <div class="wishlist-icon-floating" onclick="scrollToWishlist()">
+    ❤️ <span id="wishlist-count">0</span>
+</div>
+
+
+
+
+
+</div>
+
+<section class="features-section">
+    <div class="feature-card">
+        <div class="feature-icon">🚚</div>
+        <h3>توصيل سريع</h3>
+        <p>شحن آمن وسريع لجميع المناطق</p>
+    </div>
+    <div class="feature-card">
+        <div class="feature-icon">💳</div>
+        <h3>دفع آمن</h3>
+        <p>خيارات دفع متعددة ومحمية بالكامل</p>
+    </div>
+    <div class="feature-card">
+        <div class="feature-icon">⭐</div>
+        <h3>جودة مضمونة</h3>
+        <p>منتجاتنا مختارة بعناية فائقة وضمان حقيقي</p>
+    </div>
+</section>
+
+<div class="happy-note-section">
+    
+    <div class="note-checkbox-wrapper">
+        <input type="checkbox" id="isGiftCheckbox" onchange="toggleHappyNote()">
+        <label for="isGiftCheckbox">🎁 هل هذه الطلبية هدية؟ أريد إضافة رسالة إهداء لطيفة</label>
+    </div>
+
+    <div id="happyNoteContainer" class="happy-note-container" style="display: none;">
+        <div class="note-grid">
+            
+            <div class="note-input-zone">
+                <label>اكتبي رسالتكِ  هنا: 📝</label>
+                <textarea id="noteTextArea" placeholder="اكتبي كلاماً يسعد قلبها... مثلاً:أتمنى لكِ يوماً مشعاً كجمالكِ! ✨" oninput="updateLiveCard()"></textarea>                
+                <label style="margin-top: 10px;">اسم المرسل :</label>
+                <input type="text" id="noteSenderInput" placeholder="مثال: من تالا" oninput="updateLiveCard()">            </div>
+
+            <div class="note-preview-zone">
+                <span class="preview-tag">معاينة حية للبطاقة </span>
+                <div class="gift-card-design">
+                    <div class="card-flower-icon">🌸</div>
+                    <p id="cardLiveText" class="card-live-text">اكتبي رسالتكِ لتظهر هنا ...</p>
+                    <div id="cardLiveSender" class="card-live-sender">من:  اسم المرسل</div>
+                </div>
+
+                <button type="button" id="saveNoteBtn" class="save-note-button" onclick="submitHappyNote()">اعتماد وحفظ البطاقة 💌</button>
+                
+            <div id="noteSuccessMessage" class="note-success-msg" style="display: none;"></div>            </div>
+
+        </div>
+    </div> </div>
+
+
+<div class="review-section" style="max-width: 400px; margin: 20px auto; font-family: sans-serif; direction: rtl;">
+    <h3>آراء عميلاتنا اللطيفات ✨</h3>
+    
+    <input type="text" id="reviewerName" placeholder="اسمكِ الكريم" style="width: 100%; padding: 8px; margin-bottom: 10px; border-radius: 8px; border: 1px solid #ccc;">
+    
+    <select id="reviewRating" style="width: 100%; padding: 8px; margin-bottom: 10px; border-radius: 8px; border: 1px solid #ccc;">
+        <option value="5">⭐⭐⭐⭐⭐ (ممتاز جداً)</option>
+        <option value="4">⭐⭐⭐⭐ (جيد جداً)</option>
+        <option value="3">⭐⭐⭐ (متوسط)</option>
+    </select>
+    
+    <textarea id="reviewText" placeholder="اكتبي تجربتكِ ورأيكِ عن المنتج هنا..." style="width: 100%; padding: 8px; margin-bottom: 10px; border-radius: 8px; border: 1px solid #ccc; height: 80px;"></textarea>
+    
+    <button type="button" onclick="submitProductReview()" style="width: 100%; padding: 10px; background-color: #e57373; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold;">أرسلي تقييمكِ السعيد</button>
+</div>
+
+
+
+
+
+<section id="contact" class="contact-section">
+
+<div style="text-align: center; margin: 20px 0;">
+    <button onclick="openContactModal()" style="background-color: #333; color: white; border: none; padding: 10px 25px; border-radius: 5px; cursor: pointer; font-weight: bold; font-size: 15px;">
+        📩 تواصل معنا
+    </button>
+</div>
+
+<div id="contactModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 100001; justify-content: center; align-items: center; direction: rtl;">
+    <div style="background: white; padding: 30px; border-radius: 12px; width: 90%; max-width: 450px; position: relative; box-shadow: 0 4px 20px rgba(0,0,0,0.15); text-align: right;">
+        
+        <button onclick="closeContactModal()" style="position: absolute; top: 15px; left: 15px; background: none; border: none; font-size: 20px; cursor: pointer; color: #aaa;">✕</button>
+        
+        <h3 style="margin-top: 0; color: #333; border-bottom: 2px solid #f1f2f6; padding-bottom: 10px;">يسعدنا تواصلكِ معنا ✨</h3>
+        
+        <form id="contactForm" onsubmit="handleContactSubmit(event)">
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; font-weight: bold; color: #555; font-size: 14px;">الاسم الكامل:</label>
+                <input type="text" id="contactName" required placeholder="اكتبي اسمكِ الكريم" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box;">
+            </div>
+            
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; font-weight: bold; color: #555; font-size: 14px;">البريد الإلكتروني:</label>
+                <input type="email" id="contactEmail" required placeholder="name@example.com" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box; text-align: left; direction: ltr;">
+            </div>
+            
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; margin-bottom: 5px; font-weight: bold; color: #555; font-size: 14px;">رسالتكِ:</label>
+                <textarea id="contactMessage" required placeholder="اكتبي استفساركِ أو رسالتكِ هنا.." rows="4" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box; resize: none; font-family: inherit;"></textarea>
+            </div>
+            
+            <button type="submit" style="width: 100%; background-color: #2575fc; color: white; border: none; padding: 12px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; transition: 0.2s;">
+                إرسال الرسالة 🚀
+            </button>
+        </form>
+    </div>
+</div>
+
+</section>
+
+<footer>
+<p>Toffee Beauty &copy; 2026</p>
+</footer>
+ 
+
+<div id="cartModal" class="cart-modal">
+    <div class="cart-modal-content">
+        <span class="close-cart" id="closeCartBtn" onclick="document.getElementById('cartModal').style.display = 'none'; return false;">&times;</span>
+        
+        <h2>سلة مشترياتكِ الملكية 🛍️</h2>
+        
+        <div id="cartItemsContainer">
+            <p class="empty-cart-msg">السلة فارغة حالياً.. دللي نفسكِ واضيفي منتجات! ✨</p>
+        </div>
+
+        <div class="cart-total">
+            <span>المجموع الإجمالي:</span>
+            <div><span id="cartTotalAmount">00.00</span> ر.س</div>
+        </div>
+<hr>
+
+
+    <!-- العمود اليسار: الدفع -->
+    <div class="cart-left">
+      <h3>💳 بيانات الدفع والبطاقة</h3>
+
+      <form id="paymentForm">
+        <label>الاسم المكتوب على البطاقة:</label>
+        <input type="text" placeholder="مثال: سارة أحمد">
+
+        <label>رقم البطاقة:</label>
+        <input type="text" maxlength="16" placeholder="XXXX XXXX XXXX XXXX">
+
+        <label>تاريخ الانتهاء:</label>
+        <input type="text" maxlength="5" placeholder="MM/YY">
+
+        <label>CVC:</label>
+        <input type="password" maxlength="3" placeholder="123">
+
+        <form>    
+        <button class="checkout-btn">إتمام الشراء والدفع</button>
+
+
+    </div>
+  </form>
+</div>
+</div>
+
+
+
+
+<div id="wishlistDrawer" class="wishlist-drawer">
+    <div class="wishlist-header">
+        <h3>منتجاتي المفضلة ❤️✨</h3>
+        <button class="close-btn" onclick="toggleWishlistDrawer()">✕</button>
+    </div>
+    <div class="wishlist-items-container" id="wishlistItems">
+        <p class="empty-message">المفضلة فارغة حالياً.. ❤️</p>
+    </div>
+</div>
+
+
+
+<div id="paymentModal" class="payment-modal">
+    <div class="payment-content">
+        <span class="close-payment" onclick="closePaymentModal()">&times;</span>
+        
+
+    <div id="sideCart" class="side-cart">
+    <h3>سلتك</h3>
+
+    <div id="cartItems"></div>
+
+    <div class="cart-total">
+        الإجمالي: <span id="cartTotal">0</span> ر.س
+    </div>
+
+<button type="button" class="checkout-btn" onclick="finishPayment()">إتمام الشراء والدفع</button>
+
+
+
+
+</div>
+        <h3>💳 الدفع الآمن</h3>
+        <p style="color: #666; font-size: 14px; margin-bottom: 20px;">الرجاء إدخال بيانات بطاقة الدفع لإتمام طلبكِ</p>
+        
+        <form onsubmit="processPayment(event)">
+            <div class="input-group">
+                <label>اسم صاحب البطاقة</label>
+                <input type="text" placeholder="اسمكِ كما هو مكتوب على البطاقة" required>
+            </div>
+            
+            <div class="input-group">
+                <label>رقم البطاقة</label>
+                <input type="text" maxlength="16" placeholder="4111 2222 3333 4444" required>
+            </div>
+            
+            <div class="input-row">
+                <div class="input-group">
+                <label>تاريخ الانتهاء</label>
+                <input type="text" placeholder="MM/YY" maxlength="5" required>
+                </div>
+                <div class="input-group">
+                <label>الرمز السري (CVV)</label>
+                <input type="password" placeholder="123" maxlength="3" required>
+                </div>
+            </div>
+            
+            <button type="submit" class="pay-now-btn">تأكيد الدفع والطلب ومتابعة الشراء ✨</button>
+            <p id="successMessage" style="display:none; 
+    background:#d4edda; 
+    color:#155724; 
+    padding:10px; 
+    border-radius:8px; 
+    margin-bottom:15px; 
+    font-weight:600;">
+    تمت عملية الدفع بنجاح ✨
+</p>
+
+
+        </form>
+    </div>
+</div>
+
+
+<div class="floating-profile-btn" onclick="toggleProfileModal()">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7a6258" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+</div>
+
+<div id="profileModal" class="profile-card-modal" style="display: none;">
+    <div class="profile-card-content">
+        <span class="close-profile" onclick="toggleProfileModal()">&times;</span>
+        <div class="profile-avatar">✨</div>
+        <h3>أهلاً بكِ يا جميلة 🌸</h3>
+        <p class="profile-email">جميلتنا اللطيفة</p>
+        <hr style="border: 0; border-top: 1px solid #f0e6e1; margin: 15px 0;">
+        <button class="profile-menu-btn">📦 قـائمة طلباتي</button>
+        <button class="profile-menu-btn">📍 عـناوين الشحن</button>
+        <button class="profile-logout-btn">تسجيل الخروج</button>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+</body>
+</html>
